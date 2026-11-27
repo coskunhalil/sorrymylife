@@ -12,36 +12,40 @@
             margin: 0;
             padding: 0;
             user-select: none;
+            -webkit-user-select: none;
             -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
         }
 
-        body {
+        html, body {
+            width: 100%;
+            min-height: 100dvh;
+            overflow-x: hidden;
             font-family: 'Poppins', sans-serif;
             background: linear-gradient(135deg, #fff0f3 0%, #ffe3e8 100%);
             color: #4a2532;
-            min-height: 100vh;
-            overflow-x: hidden;
         }
 
-        /* --- SORU EKRANI STİLLERİ --- */
+        /* --- SORU EKRANI --- */
         #quiz-container {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 100vh;
-            padding: 20px;
+            min-height: 100dvh;
+            width: 100%;
+            padding: 16px;
             text-align: center;
-            transition: opacity 0.8s ease;
+            transition: opacity 0.7s ease;
         }
 
         .card {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(10px);
-            padding: 35px 25px;
+            padding: 28px 20px;
             border-radius: 24px;
-            box-shadow: 0 15px 35px rgba(214, 51, 108, 0.15);
-            max-width: 450px;
+            box-shadow: 0 14px 32px rgba(214, 51, 108, 0.14);
+            max-width: 440px;
             width: 100%;
             position: relative;
             z-index: 10;
@@ -51,31 +55,32 @@
             width: 100%;
             height: 8px;
             background: #ffe3e8;
-            border-radius: 10px;
-            margin-bottom: 25px;
+            border-radius: 999px;
+            margin-bottom: 20px;
             overflow: hidden;
         }
 
         .progress-fill {
             height: 100%;
             width: 20%;
-            background: #ff4d6d;
-            border-radius: 10px;
-            transition: width 0.4s ease;
+            background: linear-gradient(90deg, #ff4d6d, #ff758f);
+            border-radius: 999px;
+            transition: width 0.35s ease;
         }
 
         .emoji-header {
-            font-size: 3.5rem;
-            margin-bottom: 15px;
+            font-size: 3.2rem;
+            line-height: 1.1;
+            margin-bottom: 14px;
             animation: bounce 2s infinite;
         }
 
         h2#question-text {
-            font-size: 1.35rem;
+            font-size: clamp(1.12rem, 4.3vw, 1.35rem);
             font-weight: 600;
-            margin-bottom: 30px;
-            line-height: 1.5;
-            min-height: 75px;
+            margin-bottom: 24px;
+            line-height: 1.48;
+            min-height: 76px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -83,176 +88,129 @@
 
         .btn-group {
             display: flex;
-            gap: 15px;
+            gap: 12px;
             justify-content: center;
             align-items: center;
-            min-height: 70px;
+            min-height: 68px;
+            width: 100%;
             position: relative;
         }
 
         button {
-            padding: 14px 28px;
-            font-size: 1.05rem;
+            padding: 13px 26px;
+            font-size: 1rem;
             font-weight: 600;
             border: none;
-            border-radius: 50px;
+            border-radius: 999px;
             cursor: pointer;
             font-family: 'Poppins', sans-serif;
-            transition: transform 0.2s, background 0.3s, font-size 0.2s;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.18s ease, background 0.25s ease, opacity 0.2s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 100%;
         }
 
         #yes-btn {
             background: #ff4d6d;
-            color: white;
+            color: #ffffff;
             z-index: 20;
+            transform-origin: center center;
         }
 
-        #yes-btn:hover {
-            background: #e03152;
-            transform: scale(1.05);
+        #yes-btn:active {
+            transform: scale(0.97);
         }
 
         #no-btn {
             background: #e9ecef;
             color: #495057;
-            z-index: 15;
-        }
-
-        /* Patlama efekti için */
-        @keyframes popOut {
-            0% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.4); opacity: 0.7; }
-            100% { transform: scale(0); opacity: 0; }
-        }
-
-        .pop-animation {
-            animation: popOut 0.4s forwards;
-            pointer-events: none;
+            z-index: 30;
+            transform-origin: center center;
+            white-space: nowrap;
         }
 
         @keyframes bounce {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
+            50% { transform: translateY(-7px); }
         }
 
-        /* --- ZAMAN TÜNELİ STİLLERİ --- */
-        #timeline-container {
+        /* --- FOTOĞRAF LİSTESİ EKRANI --- */
+        #gallery-container {
             display: none;
             opacity: 0;
-            padding: 50px 20px 80px;
-            max-width: 750px;
+            padding: 40px 18px 72px;
+            max-width: 680px;
+            width: 100%;
             margin: 0 auto;
-            transition: opacity 1s ease;
+            transition: opacity 0.9s ease;
         }
 
-        .timeline-header {
+        .gallery-header {
             text-align: center;
-            margin-bottom: 50px;
+            margin-bottom: 32px;
         }
 
-        .timeline-header h1 {
+        .gallery-header h1 {
             font-family: 'Dancing Script', cursive;
-            font-size: 3rem;
+            font-size: clamp(2.2rem, 8vw, 3rem);
             color: #d6336c;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
+            line-height: 1.15;
         }
 
-        .timeline-header p {
-            font-size: 1.05rem;
+        .gallery-header p {
+            font-size: 0.98rem;
             color: #6c3b4c;
         }
 
-        .timeline {
-            position: relative;
-            padding-left: 30px;
-            border-left: 3px solid #ff8fa3;
+        .photo-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
         }
 
-        .timeline-item {
-            position: relative;
-            margin-bottom: 40px;
-            background: white;
-            padding: 25px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(214, 51, 108, 0.08);
+        .photo-card {
+            background: #ffffff;
+            padding: 14px;
+            border-radius: 22px;
+            box-shadow: 0 10px 24px rgba(214, 51, 108, 0.09);
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.7s ease;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
         }
 
-        .timeline-item.visible {
+        .photo-card.visible {
             opacity: 1;
             transform: translateY(0);
         }
 
-        .timeline-item::before {
-            content: '❤️';
-            position: absolute;
-            left: -43px;
-            top: 22px;
-            background: #fff0f3;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-        }
-
-        .timeline-date {
-            display: inline-block;
-            background: #ffe3e8;
-            color: #d6336c;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-
-        .timeline-item h3 {
-            font-size: 1.25rem;
-            margin-bottom: 10px;
-            color: #3a1c26;
-        }
-
-        .timeline-item p {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            color: #5c3341;
-        }
-
-        /* İsteğe bağlı fotoğraf alanı */
-        .memory-img {
+        .photo-card img {
+            display: block;
             width: 100%;
-            max-height: 280px;
+            height: auto;
+            max-height: 540px;
             object-fit: cover;
-            border-radius: 14px;
-            margin-top: 15px;
+            border-radius: 16px;
         }
 
         .final-note {
             text-align: center;
             background: linear-gradient(135deg, #ff4d6d, #ff758f);
-            color: white;
-            padding: 35px 25px;
+            color: #ffffff;
+            padding: 30px 20px;
             border-radius: 24px;
-            margin-top: 40px;
-            box-shadow: 0 15px 30px rgba(255, 77, 109, 0.3);
+            margin-top: 34px;
+            box-shadow: 0 14px 28px rgba(255, 77, 109, 0.28);
         }
 
         .final-note h2 {
             font-family: 'Dancing Script', cursive;
-            font-size: 2.5rem;
-            margin-bottom: 15px;
+            font-size: clamp(2rem, 7vw, 2.5rem);
+            margin-bottom: 12px;
         }
 
         .final-note p {
             font-size: 1rem;
-            line-height: 1.7;
-            margin-bottom: 20px;
+            line-height: 1.65;
         }
     </style>
 </head>
@@ -267,112 +225,84 @@
             <div class="emoji-header" id="emoji">🥺</div>
             <h2 id="question-text">Soru yükleniyor...</h2>
             <div class="btn-group" id="btn-group">
-                <button id="yes-btn">Evet</button>
-                <button id="no-btn">Hayır</button>
+                <button id="yes-btn" type="button">Evet</button>
+                <button id="no-btn" type="button">Hayır</button>
             </div>
         </div>
     </div>
 
-    <!-- 2. AŞAMA: ZAMAN TÜNELİ -->
-    <div id="timeline-container">
-        <div class="timeline-header">
+    <!-- 2. AŞAMA: FOTOĞRAF LİSTESİ -->
+    <div id="gallery-container">
+        <div class="gallery-header">
             <h1>Doğru Karar Vereceğini Biliyordum ❤️</h1>
-            <p>Seninle geçirdiğim her an benim için çok değerli... Aşağı kaydır 👇</p>
+            <p>Seninle olan en güzel karelerimiz 👇</p>
         </div>
 
-        <div class="timeline">
-            <!-- ANI 1 -->
-            <div class="timeline-item">
-                <span class="timeline-date">Başlangıç • İlk Gün</span>
-                <h3>Her Şeyin Başladığı O An</h3>
-                <p>Seninle ilk konuşmaya başladığımız günü hatırlıyor musun? O gün hayatıma bu kadar güzel bir dokunuş yapacağını tahmin bile edemezdim.</p>
-                <!-- Fotoğraf eklemek istersen aşağıdaki satırın başındaki ve sonundaki yorum işaretlerini kaldırıp src kısmına resim adını yaz -->
-                <!-- <img src="fotograf1.jpg" alt="İlk Anımız" class="memory-img"> -->
+        <div class="photo-list" id="photo-list">
+            <div class="photo-card">
+                <img src="1.jpg" alt="Anı 1">
             </div>
-
-            <!-- ANI 2 -->
-            <div class="timeline-item">
-                <span class="timeline-date">Unutulmaz Bir Gün</span>
-                <h3>En Çok Güldüğümüz An</h3>
-                <p>Senin yanında zamanın nasıl geçtiğini hiç anlamıyorum. Gülüşün bütün kötü günlerimi unutturmaya yetiyor.</p>
+            <div class="photo-card">
+                <img src="2.jpg" alt="Anı 2">
             </div>
-
-            <!-- ANI 3 -->
-            <div class="timeline-item">
-                <span class="timeline-date">Küçük Detaylar</span>
-                <h3>Sende En Sevdiğim Şey</h3>
-                <p>Beni her halimle anlaman, en küçük detaylara bile değer vermen... İyi ki varsın ve iyi ki benimlesin.</p>
+            <div class="photo-card">
+                <img src="3.jpg" alt="Anı 3">
             </div>
-
-            <!-- ANI 4 -->
-            <div class="timeline-item">
-                <span class="timeline-date">Bugün</span>
-                <h3>Yeni Bir Sayfa</h3>
-                <p>Aramızdaki bu küçük kırgınlığı geride bırakıp, birbirimize daha sıkı sarılacağımız gün. Seni üzdüğüm için gerçekten çok üzgünüm.</p>
+            <div class="photo-card">
+                <img src="4.jpg" alt="Anı 4">
+            </div>
+            <div class="photo-card">
+                <img src="5.jpg" alt="Anı 5">
             </div>
         </div>
 
         <div class="final-note">
             <h2>Seni Çok Seviyorum ❤️</h2>
-            <p>
-                Bazen istemeden kırıcı olabiliyorum ama kalbimdeki yerin her şeyden büyük. 
-                Hadi şimdi bana bir mesaj at, en sevdiğin kahveyi/tatlıyı ısmarlamaya geliyorum!
-            </p>
+            <p>sana sarılmak istiyorum</p>
         </div>
     </div>
 
-    <!-- Konfeti Kütüphanesi -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <script>
-        // SORULARI VE HAYIR BUTONU MEKANİKLERİNİ BURADAN DÜZENLEYEBİLİRSİN
         const questions = [
             {
                 emoji: "🥺",
-                text: "Hata yaptığımı kabul etsem ve telafi etmeye çalışsam bana bir şans verir misin?",
-                type: "teleport" // Mekanik 1: Ekranda rastgele yere ışınlanır
+                text: "Bana sinirin geçti mi?",
+                mode: "escape"
             },
             {
-                emoji: "🍫",
-                text: "Sana dünyanın en güzel kahvesini ve tatlısını ısmarlamama izin verir misin?",
-                type: "transform" // Mekanik 2: Üzerine gelince/tıklayınca "Tabii ki Evet!"e dönüşür
+                emoji: "🌿",
+                text: "Yarın gezmeye gidelimmi?",
+                mode: "shrink"
             },
             {
-                emoji: "🧸",
-                text: "Birlikte en sevdiğimiz şeyi yapıp bu kırgınlığı unutmaya ne dersin?",
-                type: "shrink_grow" // Mekanik 3: Hayır küçülür, Evet devasa büyür
+                emoji: "🚗",
+                text: "Beraber ilk yolculuğumuza çıkalım mı?",
+                mode: "escape"
             },
             {
-                emoji: "✨",
-                text: "Benimle yeni, çok güzel anılar biriktirmeye devam eder misin?",
-                type: "vanish" // Mekanik 4: Balon gibi patlayıp kaybolur
+                emoji: "😘",
+                text: "Beni öpmek istermisin ?",
+                mode: "shrink"
             },
             {
                 emoji: "❤️",
-                text: "O zaman... Barışalım mı?",
-                type: "funny_escape" // Mekanik 5: Esprili yazılar çıkararak ışık hızıyla kaçar
+                text: "O zaman BARIŞALIM MI?",
+                mode: "escape"
             }
-        ];
-
-        const funnyTexts = [
-            "Sistem hatası! 🚫",
-            "Yanlış tuş! 😜",
-            "Beni yakalayamazsın 💨",
-            "Emin misin? 🤔",
-            "Böyle bir seçenek yok!",
-            "Soldaki tuş daha güzel 👉"
         ];
 
         let currentStep = 0;
         let yesScale = 1;
         let noScale = 1;
+        let lastMoveTime = 0;
 
         const questionText = document.getElementById("question-text");
         const emojiEl = document.getElementById("emoji");
         const yesBtn = document.getElementById("yes-btn");
         const noBtn = document.getElementById("no-btn");
         const progressFill = document.getElementById("progress");
-        const btnGroup = document.getElementById("btn-group");
 
         function loadQuestion() {
             const q = questions[currentStep];
@@ -380,19 +310,19 @@
             emojiEl.textContent = q.emoji;
             progressFill.style.width = `${((currentStep + 1) / questions.length) * 100}%`;
 
-            // Butonları her soru başında sıfırla
             yesScale = 1;
             noScale = 1;
             yesBtn.style.transform = "scale(1)";
             yesBtn.textContent = "Evet";
-            
+
             noBtn.style.display = "inline-block";
             noBtn.style.position = "static";
+            noBtn.style.left = "auto";
+            noBtn.style.top = "auto";
+            noBtn.style.opacity = "1";
+            noBtn.style.pointerEvents = "auto";
             noBtn.style.transform = "scale(1)";
-            noBtn.style.background = "#e9ecef";
-            noBtn.style.color = "#495057";
             noBtn.textContent = "Hayır";
-            noBtn.classList.remove("pop-animation");
         }
 
         function nextQuestion() {
@@ -404,111 +334,110 @@
             }
         }
 
-        // Hayır Butonu Kaçış/Tepki Fonksiyonu
-        function handleNoInteraction(e) {
-            if (e) e.preventDefault();
-            const type = questions[currentStep].type;
+        function moveButtonSafely() {
+            const margin = 16;
+            const rect = noBtn.getBoundingClientRect();
+            const btnWidth = rect.width || 86;
+            const btnHeight = rect.height || 46;
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
 
-            if (type === "teleport") {
-                moveRandomly();
-            } 
-            else if (type === "transform") {
-                // Buton "Tabii ki Evet!"e dönüşür ve onaylar
-                noBtn.style.background = "#2b9348";
-                noBtn.style.color = "white";
-                noBtn.textContent = "Tabii ki Evet! ❤️";
-                setTimeout(() => {
-                    nextQuestion();
-                }, 650);
-            } 
-            else if (type === "shrink_grow") {
-                noScale -= 0.22;
-                yesScale += 0.35;
+            const maxX = Math.max(margin, viewportWidth - btnWidth - margin);
+            const maxY = Math.max(margin, viewportHeight - btnHeight - margin);
+
+            let newX = margin + Math.random() * (maxX - margin);
+            let newY = margin + Math.random() * (maxY - margin);
+
+            if (Math.abs(newX - rect.left) < 55 && maxX > margin + 60) {
+                newX = rect.left > viewportWidth / 2 ? margin : maxX;
+            }
+            if (Math.abs(newY - rect.top) < 55 && maxY > margin + 60) {
+                newY = rect.top > viewportHeight / 2 ? margin : maxY;
+            }
+
+            noBtn.style.position = "fixed";
+            noBtn.style.left = `${Math.round(newX)}px`;
+            noBtn.style.top = `${Math.round(newY)}px`;
+        }
+
+        function triggerNoAction(e) {
+            if (e && e.cancelable) {
+                e.preventDefault();
+            }
+
+            const now = Date.now();
+            if (now - lastMoveTime < 120) return;
+            lastMoveTime = now;
+
+            const mode = questions[currentStep].mode;
+
+            if (mode === "escape") {
+                yesScale = Math.min(1.45, yesScale + 0.08);
                 yesBtn.style.transform = `scale(${yesScale})`;
-                if (noScale <= 0.2) {
-                    noBtn.style.display = "none";
+                moveButtonSafely();
+            } else if (mode === "shrink") {
+                noScale -= 0.24;
+                yesScale = Math.min(1.75, yesScale + 0.16);
+                yesBtn.style.transform = `scale(${yesScale})`;
+
+                if (noScale <= 0.22) {
+                    noBtn.style.opacity = "0";
+                    noBtn.style.pointerEvents = "none";
+                    setTimeout(() => {
+                        noBtn.style.display = "none";
+                    }, 180);
                 } else {
                     noBtn.style.transform = `scale(${noScale})`;
+                    noBtn.style.opacity = `${Math.max(0.25, noScale)}`;
                 }
-            } 
-            else if (type === "vanish") {
-                noBtn.classList.add("pop-animation");
-                setTimeout(() => {
-                    noBtn.style.display = "none";
-                }, 380);
-            } 
-            else if (type === "funny_escape") {
-                const randomMsg = funnyTexts[Math.floor(Math.random() * funnyTexts.length)];
-                noBtn.textContent = randomMsg;
-                yesScale += 0.12;
-                yesBtn.style.transform = `scale(${yesScale})`;
-                moveRandomly();
             }
         }
 
-        function moveRandomly() {
-            noBtn.style.position = "fixed";
-            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
-            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
-            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
-            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
-            
-            noBtn.style.left = `${randomX}px`;
-            noBtn.style.top = `${randomY}px`;
-        }
-
-        // Hem masaüstü (fare üzerine gelince) hem mobil (dokununca) olayları
-        noBtn.addEventListener("mouseover", () => {
-            const type = questions[currentStep].type;
-            if (type === "teleport" || type === "funny_escape" || type === "vanish") {
-                handleNoInteraction();
+        noBtn.addEventListener("pointerenter", (e) => {
+            if (e.pointerType === "mouse" && questions[currentStep].mode === "escape") {
+                triggerNoAction(e);
             }
         });
 
-        noBtn.addEventListener("touchstart", handleNoInteraction, { passive: false });
-        noBtn.addEventListener("click", handleNoInteraction);
+        noBtn.addEventListener("pointerdown", triggerNoAction);
+        noBtn.addEventListener("touchstart", triggerNoAction, { passive: false });
+        noBtn.addEventListener("click", triggerNoAction);
 
         yesBtn.addEventListener("click", nextQuestion);
 
-        // Bitiş ve Zaman Tüneli Geçişi
         function finishQuiz() {
-            // Konfeti patlat
-            confetti({
-                particleCount: 120,
-                spread: 80,
-                origin: { y: 0.6 }
-            });
+            if (typeof confetti === "function") {
+                confetti({
+                    particleCount: 110,
+                    spread: 75,
+                    origin: { y: 0.6 }
+                });
+            }
 
             const quizContainer = document.getElementById("quiz-container");
-            const timelineContainer = document.getElementById("timeline-container");
+            const galleryContainer = document.getElementById("gallery-container");
 
             quizContainer.style.opacity = "0";
             setTimeout(() => {
                 quizContainer.style.display = "none";
-                timelineContainer.style.display = "block";
-                
+                galleryContainer.style.display = "block";
+
                 setTimeout(() => {
-                    timelineContainer.style.opacity = "1";
-                    revealTimelineItems();
-                }, 50);
-            }, 800);
+                    galleryContainer.style.opacity = "1";
+                    revealPhotoCards();
+                }, 40);
+            }, 650);
         }
 
-        // Kaydırdıkça anı kartlarını görünür yap
-        function revealTimelineItems() {
-            const items = document.querySelectorAll(".timeline-item");
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("visible");
-                    }
-                });
-            }, { threshold: 0.15 });
-
-            items.forEach(item => observer.observe(item));
+        function revealPhotoCards() {
+            const cards = document.querySelectorAll(".photo-card");
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add("visible");
+                }, index * 120);
+            });
         }
 
-        // İlk soruyu başlat
         loadQuestion();
     </script>
 </body>
